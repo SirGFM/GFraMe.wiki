@@ -60,7 +60,32 @@ modification on any struct only requires the shared library to be updated,
 instead of also requiring the user's code to be re-compiled.
 
 But in order to do that, every struct must have 'setters' and 'getters' for
-all of its attributes. 
+all of its attributes.
+
+Another interesting take on the OOP approach is related to collisions. -Since
+it would be fun to implement (and render it afterward)- To make collision
+detection more efficient, a quadtree is used. A quadtree is a tree in which
+each node may have four children. After the number of objects inside a given
+node exceeds a certain threshold, that node subdivide itself and sort its
+"children objects". This way, only objects that are actually close to each
+other are checked for collisions.
+
+There was a small challenge to be overcome, though. The quadtree could have
+been made to easily support all of the framework basic types (like
+gfmSprite and gfmObject), but what about the user's custom types? There had
+to be a way to collide everything as gfmObjects (since that's the most
+generic/low level type) and then retrieve the "object's most specific object"
+(i.e., the most specific "class") whenever two objects overlapped.
+
+The solution is very similar to an actual object oriented approach. a
+gfmObject has a void* to its child object, which must be interpreted according
+to an integer type, also stored on the gfmObject. Since any gfmSprites is a
+child of a gfmObject, there's a similar structure on the gfmSprite struct.
+
+That way, it's possible to let the framework detect when two objects overlaps
+but handle it on the user's application, considering the actual types.
+
+**TODO: Rewrite the last four paragraphs and add images, to make things clearer**
 
 ## Backends
 
