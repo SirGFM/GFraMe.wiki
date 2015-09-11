@@ -89,4 +89,8 @@ but handle it on the user's application, considering the actual types.
 
 ## Backends
 
-**TODO**
+On the library's previous iteration, there were two ways of rendering the scene: delegating everything to SDL2 and letting it use whichever backend it wanted (e.g., OpenGL or DirectX) or it could be compiled using only OpenGL and some custom shaders. Those two modes were hardcoded on the library with '#ifdef'. I wanted to be able to easily select which backend the game uses, and have more backends (e.g., to support both mobile devices with OpenGL ES 2 and some lower and device, like my phone with Android 2.3). Also, I wanted a better way than having '#ifdefs' in the code. That's what the backends are for.
+
+The only backend that already has more than one implementation is the gfmTimer. That backend is supposed to signal to the rest of the framework that a new frame should be issued. When using SDL2 on the Desktop, this is done through a thread (different from the main one) that wakes up every few milliseconds. The HTML5 backend runs on a single thread, though, and implements functions to manually send the event at the start of each frame, as well as delaying the next frame. Running on a single thread (and not on a infinite loop) was an imposed limitation from either emscript or asm.js (probably the latter), which required some workarounds.
+
+Nowadays, the backends are compiled into the framework's shared library, which still isn't all that practical. In the future, a function to load a generic library could be added, in order to allow users to select which backend to use from the game's code. As of now, it's mainly used to support different targets (like building for desktop and for HTML5).
