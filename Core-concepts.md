@@ -43,6 +43,10 @@ to be 0. But ```gfmRV gfmSprite_getChild(void **ppChild, int *pType, gfmSprite *
 doesn't care if *ppChild isn't equal to NULL, since it's the returned pointer
 is stored by the gfmSprite.
 
+## Asserts
+
+**TODO**
+
 ## OOP like design
 
 Although this library is written in C, it tries to borrow some concepts from
