@@ -112,8 +112,7 @@ enable resizing or not). The number of resolutions and their dimensions can
 be checked with the following two functions:
 
 ```
-gfmRV gfm_getResolution(int *pWidth, int *pHeight, int *pRefRate,
-        gfmCtx *pCtx, int index);
+gfmRV gfm_queryResolutions(int *pCount, gfmCtx *pCtx);
 gfmRV gfm_getResolution(int *pWidth, int *pHeight, int *pRefRate,
         gfmCtx *pCtx, int index);
 ```
