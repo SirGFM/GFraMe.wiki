@@ -1,8 +1,8 @@
 In this first tutorial, it'll be explained how to create a window,
 how to set the game base FPS and how the game loop should be coded.
 Although not strictly necessary, reading the sections
-[[Core-concepts#function-conventions|Function conventions]] and
-[[Core-concepts#asserts|Asserts]] is highly recommended.
+[[Function conventions|Core-concepts#function-conventions]] and
+[[Asserts|Core-concepts#asserts]] is highly recommended.
 
 ## GFraMe initialization
 
@@ -11,7 +11,7 @@ First, we have to retrieve a new context:
 ```
 #include <GFraMe/gframe.h>
 #include <GFraMe/gfmAssert.h>
-#include <GFraMe/gfmError.h>
+#include <GFraMe/gfmError.h>Asserts
 
 int main(int argc, char *argv[]) {
     gfmCtx *pCtx;
@@ -49,7 +49,7 @@ it down into small parts:
 Those are the currently required includes. `gframe.h` has all of
 the library's core functions. Most of a game's setup, loading
 assets, playing audio, etc. is done through its functions. `gfmAssert.h`,
-as explained in [[Core-concepts#asserts|Asserts]], has macros to help
+as explained in [[Asserts|Core-concepts#asserts]], has macros to help
 handling errors. `gfmError.h` includes the enumeration gfmRV, so we
 can correctly retrieve the return value of called functions.
 
@@ -73,7 +73,7 @@ ASSERT(rv == GFMRV_OK, rv);
 
 Here, the context is alloc'ed by the library and initialized. The first
 parameter to `gfm_initStatic` is the 'object' (as discussed in
-[[Core-concepts#function-conventions|Function conventions]]), the second is a
+[[Function conventions|Core-concepts#function-conventions]]), the second is a
 "company identifier" and the last is the game's title. This "company identifier"
 is used to define the game's package, if it's built to Android. On desktop systems,
 it names a sub-folder where all logs/save files from games by that "company" are
