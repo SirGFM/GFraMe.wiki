@@ -125,6 +125,37 @@ the game's FPS.
 
 **TODO**
 
+```
+rv = gfm_setStateFrameRate(pCtx, 60, 60);
+ASSERT(rv == GFMRV_OK, rv);
+```
+
+```
+rv = gfm_setFPS(pGame->pCtx, fps);
+ASSERT(rv == GFMRV_OK, rv);
+```
+
 ## The game loop
 
+**TODO**
+
+```
+while (gfm_didGetQuitFlag(pCtx) == GFMRV_FALSE) {
+    while (gfm_isUpdating(pCtx) == GFMRV_TRUE) {
+        [...]
+    }
+    while (gfm_isDrawing(pCtx) == GFMRV_TRUE) {
+        rv = gfm_drawBegin(pCtx);
+        ASSERT(rv == GFMRV_OK, rv);
+
+        [...]
+
+        rv = gfm_drawEnd(pCtx);
+        ASSERT(rv == GFMRV_OK, rv);
+    }
+}
+```
+
 ## Cleaning up
+
+## Putting it all together
