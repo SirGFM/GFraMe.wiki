@@ -81,7 +81,50 @@ stored. The last one is used as the window's title.
 
 ## Creating a window
 
+With a initialized game context, creating a window is quite simple. The
+following snippet shows how to initialize a 320x240 game with a 640x480
+window.
+
+```
+rv = gfm_initGameWindow(pCtx, 320, 240, 640, 480, 0);
+ASSERT(rv == GFMRV_OK, rv);
+```
+
+The second and third parameters are, respectively, the game's
+backbuffer's width and height. That is the real resolution of the game.
+The fourth and fifth parameters are the window's actual dimensions. The
+library was written so it only resizes the game for integer factors (in
+this case, it scales to x2) and it letter-box the rendered scene, if it's
+smaller than the window. The last parameter controls whether the window
+is resize-able by the user. That functionality still isn't implemented
+on the library, though...
+
+If you wanted to initialize the game in full-screen, the following
+function should be used:
+
+```
+gfm_initGameFullScreen(pCtx, 320, 240, 0, 0);
+```
+
+Again, the second and third parameters are the backbuffer's dimensions; The
+fourth is which resolution should be used and the last is the same (whether to
+enable resizing or not). The number of resolutions and their dimensions can
+be checked with the following two functions:
+
+```
+gfmRV gfm_getResolution(int *pWidth, int *pHeight, int *pRefRate,
+        gfmCtx *pCtx, int index);
+gfmRV gfm_getResolution(int *pWidth, int *pHeight, int *pRefRate,
+        gfmCtx *pCtx, int index);
+```
+
 ## Setup FPS
+
+Usually, I would first initialize the audio and load the assets. But since
+I plan to leave those for later tutorials, I'll talk about how to set
+the game's FPS.
+
+**TODO**
 
 ## The game loop
 
