@@ -1,0 +1,88 @@
+In this first tutorial, it'll be explained how to create a window,
+how to set the game base FPS and how the game loop should be coded.
+Although not strictly necessary, reading the sections
+[[Function conventions|Core-concepts#function-conventions]] and
+[[Asserts|Core-concepts#asserts]] is highly recommended.
+
+## GFraMe initialization
+
+First, we have to retrieve a new context:
+
+```
+#include <GFraMe/gframe.h>
+#include <GFraMe/gfmAssert.h>
+#include <GFraMe/gfmError.h>
+
+int main(int argc, char *argv[]) {
+    gfmCtx *pCtx;
+    gfmRV rv;
+
+    // Since it will be alloc'ed on the function, it must be set to 0 beforehand
+    pCtx = 0;
+    rv = gfm_getNew(&pCtx);
+    ASSERT(rv == GFMRV_OK, rv);
+    // Now, initialize it
+    rv = gfm_initStatic(pCtx, "com.github.sirgfm.gframe", "tutorial");
+    ASSERT(rv == GFMRV_OK, rv);
+
+    // Initialize the window, load assets, etc...
+    [...]
+
+    // If execution reaches here, everything ran succesfully
+    rv = GFMRV_OK;
+__ret:
+    [...]
+
+    return rv;
+}
+```
+
+Quite some code, already, but it's still quite simple. Let's break
+it down into small parts:
+
+```
+#include <GFraMe/gframe.h>
+#include <GFraMe/gfmAssert.h>
+#include <GFraMe/gfmError.h>
+```
+
+Those are the currently required includes. `gframe.h` has all of
+the library's core functions. Most of a game's setup, loading
+assets, playing audio, etc. is done through its functions. `gfmAssert.h`,
+as explained in [[Asserts|Core-concepts#asserts]], has macros to help
+handling errors. `gfmError.h` includes the enumeration gfmRV, so we
+can correctly retrieve the return value of called functions.
+
+```
+    gfmCtx *pCtx;
+    gfmRV rv;
+```
+
+`pCtx` is used to store the game (i.e., framework) context. Whenever
+you want to issue/detect a new frame, handle events, update/draw
+something you'll need this reference. `rv` is a variable required
+by `gfmAssert.h` that should receive the value returned by any
+function call to the library.
+
+```
+rv = gfm_getNew(&pCtx);
+ASSERT(rv == GFMRV_OK, rv);
+rv = gfm_initStatic(pCtx, "com.github.sirgfm.gframe", "tutorial");
+ASSERT(rv == GFMRV_OK, rv);
+```
+
+Here, the context is alloc'ed by the library and initialized. The first
+parameter to `gfm_initStatic` is the 'object' (as discussed in
+[[Function conventions|Core-concepts#function-conventions]]), the second is a
+"company identifier" and the last is the game's title. This "company identifier"
+is used to define the game's package, if it's built to Android. On desktop systems,
+it names a sub-folder where all logs/save files from games by that "company" are
+stored. The last one is used as the window's title.
+
+## Creating a window
+
+## Setup FPS
+
+## The game loop
+
+## Cleaning up
