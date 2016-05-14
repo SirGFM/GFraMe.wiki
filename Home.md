@@ -56,6 +56,9 @@ handing control to the developer about how to handle collision.
 
 * **File parser**: Code the engine, add levels afterward!
 
+* **Game template**: The previous versions didn't have it, so better brag about
+it...
+
 ## How did it all start?
 
 It all started in a distant past... August of 2014, actually. I got tired of
@@ -74,21 +77,8 @@ framework in C++ a few years back, and later writing
 and maybe (this one)[http://www.coranac.com/tonc/text/toc.htm] (this is a
 recent addition/idea, so who knows...). Also, (C.H.I.P.)[http://getchip.com/]
 seems like a fun and interesting target...[↩](#foot_2)
+
 <b name="back_foot_3">3</b> My last and main gripe was that input would usually
 get dropped or happen a few frames later than it was supposed to. I didn't
 actually investigate what caused that, so it might had been my own fault...
 [↩](#foot_3)
-
-
-
-
-It aims to be lightweight and user
-friendly, enabling developers to "easily" port its game to various platforms.
-
-Also, different from game engines (which are usually either closed-source or too
-complex to be understood),
-
-Different from its two predecessors, I intend to fully document the inner
-workings of this framework.
-
-Someday, I intent to keep the framework's full (and updated) documentation here. For now, there's only a explanation about the core concepts behind writing this library. Soon, I'll add a tutorial based on the port of my Ludum Dare #32 entry to this version of the framework (since it was build for the previous).
