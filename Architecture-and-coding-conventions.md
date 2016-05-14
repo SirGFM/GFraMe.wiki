@@ -1,4 +1,4 @@
-Before using a tool, one should understand it. **TODO** Expand this
+Before using a tool, one should understand it. **TODO** Expand intro
 
 ## Game template
 
@@ -21,8 +21,10 @@ library expects a few user-defined functions, variables and constants. By
 defining those, the developer might, for example, define the game's width,
 height and FPS.
 
-**TODO** Explain why it's a static lib instead of a dynamic one (seems like a
-safer option, but, perhaps, it needn't be like that...)
+The template could had been done as a dynamic library, but then its semantics
+would be somewhat different. Instead of *acting* as a starting point to write
+a game, it would be "the expect entry point for all games written with GFraMe".
+I may be over thinking things, though...
 
 ### Required constants
 
@@ -31,7 +33,20 @@ template through GFraMe/template/gfmTemplate_const.h. If anywhere you need to
 use any of those values (e.g., to check the game's dimensions), include that
 header!
 
-**TODO** Add list
+**NOTE** List still under development
+
+* **const int gfm_width**: Game's width
+* **const int gfm_height**: Game's height
+* **const int gfm_buttonCount**: Number of virtual keys
+* **const int gfm_textureCount**: Number of concurrently loaded textures
+* **const int gfm_maxTextureWidth**: Maximum width of a texture
+* **const int gfm_maxTextureHeight**: Maximum height of a texture
+* **const int gfm_soundsCount**: Number of concurrently loaded sounds
+* **const int gfm_soundMeanSize**: Mean number of bytes in a sound
+* **const int gfm_maxSpriteCount**: Maximum number of sprites
+* **const int gfm_maxObjectCount**: Maximum number of objects
+* **const int gfm_maxHitboxCount**: Maximum number of hitboxes
+* **const int gfm_extraMemory**: Amount of extra required memory, in bytes
 
 ### Required variables
 
@@ -43,5 +58,5 @@ header!
 
 ## Parameters convention
 
-## Memory, pointers, classes, function pointers, ...
+## Memory
 
