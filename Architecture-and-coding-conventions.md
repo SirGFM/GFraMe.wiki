@@ -1,8 +1,6 @@
 Before using a tool, one should understand it. **TODO** Expand intro
 
-## Basic usage
-
-### Background on bad design decision
+## Background on bad design decision
 
 On previous versions, to display a single sprite on the screen, the developer
 had to include a few headers (gframe.h, gfmSprite.h, gfmSpriteset.h), and the
@@ -26,6 +24,18 @@ have to be updated. This, however, added a lot of unneeded function calls within
 the framework. Even if those accessors were inlined for the release version (it
 is compiled with -O3, after all), it caused the code to be way harder to debug
 and read.
+
+## Framework organization
+
+To use GFraMe v3, only gframe.h is required to be included. The main context
+should actually point to all available memory for the game, being responsible
+to reserve memory whenever requested.
+
+When instantiating a new object (e.g., a sprite), its memory should be requested
+either on the temporary stack or on the permanent stack. Then, after
+initializing it, its attributes may be accessed as indexes in an array. Those
+indexes must be retrieved from the library and aren't guaranteed to be the same
+on different platforms, nor on different versions of the library.
 
 ## Parameters convention
 
