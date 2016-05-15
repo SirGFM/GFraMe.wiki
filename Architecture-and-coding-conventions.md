@@ -1,5 +1,38 @@
 Before using a tool, one should understand it. **TODO** Expand intro
 
+## Basic usage
+
+### Background on bad design decision
+
+On previous versions, to display a single sprite on the screen, the developer
+had to include a few headers (gframe.h, gfmSprite.h, gfmSpriteset.h), and the
+resulting call tree was quite confusing: gfmSprite would call a function on the
+main gframe module, which would then call the rendering function of the current
+backend, which in turn would call functions on gfmSpriteset to acquire the
+texture and the position of the tile to finally call the actual backend (either
+SDL2 or OpenGL)and render the sprite...
+
+Part of that confusion was caused by bad planning/designing. Initially, the
+developer was to access the library only through the main gframe module
+(gframe.h). However, as time went by, that objective was slowly forgotten in
+order to finish the framework quickly.
+
+Another decision that helped to add to the confusion was to try and make every
+single "class" private and only modifiable through accessors. This can be
+implemented in C by defining structs in '.c' files and using pointers elsewhere
+to retrieve/use instances of that struct. The reasoning was to be able to modify
+structs without having the recompile the game, only the shared library would
+have to be updated. This, however, added a lot of unneeded function calls within
+the framework. Even if those accessors were inlined for the release version (it
+is compiled with -O3, after all), it caused the code to be way harder to debug
+and read.
+
+## Parameters convention
+
+## Memory
+
+## Basic usage
+
 ## Game template
 
 GFraMe's first version (v0) didn't have any kind of "base game". Whenever a new
@@ -55,8 +88,4 @@ header!
 ### Required functions
 
 **TODO** Add list
-
-## Parameters convention
-
-## Memory
 
