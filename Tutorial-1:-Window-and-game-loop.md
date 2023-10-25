@@ -11,7 +11,7 @@ First, we have to retrieve a new context:
 ```
 #include <GFraMe/gframe.h>
 #include <GFraMe/gfmAssert.h>
-#include <GFraMe/gfmError.h>Asserts
+#include <GFraMe/gfmError.h>
 
 int main(int argc, char *argv[]) {
     gfmCtx *pCtx;
